@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Identification System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav"><div class="brand"><span class="brand-icon"></span> Wildlife<span>AI</span></div><div class="nav-tag">CNN IMAGE CLASSIFIER</div></nav>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> MACHINE LEARNING PROJECT</div>
+      <h1>Discover the animal<br><em>behind the image.</em></h1>
+      <p class="sub">Upload a photo and let a Convolutional Neural Network identify the animal in seconds.</p>
+    </section>
+    <section class="workspace">
+      <div class="upload-card">
+        <div class="card-top"><div><div class="step">01 / UPLOAD</div><h2>Choose an image</h2></div><div class="upload-symbol">↥</div></div>
+        <form method="POST" enctype="multipart/form-data">
+          <label class="dropzone" for="animal_image">
+            <div class="cloud">↑</div>
+            <strong>Drop your image here</strong>
+            <span>or <b>browse files</b></span>
+            <small>JPG, PNG or WEBP · Max 8 MB</small>
+          </label>
+          <input id="animal_image" name="animal_image" type="file" accept=".jpg,.jpeg,.png,.webp" required>
+          <div id="file-name" class="file-name">No image selected</div>
+          <button class="predict-btn" type="submit">Identify animal <span>→</span></button>
+        </form>
+        {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+        <div class="model-status"><span class="status-dot {% if model_ready %}ready{% endif %}"></span>
+          {% if model_ready %}CNN model is ready{% else %}Model setup required — see README{% endif %}
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="step">02 / PREDICTION</div>
+        {% if result %}
+          <div class="result-content">
+            <div class="result-image"><img src="{{ url_for('static', filename=image_url) }}" alt="Uploaded animal"></div>
+            <div class="result-label">PREDICTED ANIMAL</div>
+            <h2>{{ result.animal|title }}</h2>
+            <div class="confidence-row"><span>Model confidence</span><strong>{{ result.confidence }}%</strong></div>
+            <div class="meter"><div style="width: {{ result.confidence }}%"></div></div>
+            <p class="disclaimer">Confidence is the model's score, not a guarantee of correctness.</p>
+          </div>
+        {% else %}
+          <div class="empty-state"><div class="scan-icon">⌁</div><h2>Your result<br>will appear here</h2><p>Upload an animal image to see the CNN prediction and confidence score.</p>
+          <div class="mini-tags"><span>CAT</span><span>DOG</span><span>BIRD</span><span>MORE</span></div></div>
+        {% endif %}
+      </div>
+    </section>
+    <section class="how"><div class="step">THE PROCESS</div><div class="how-grid">
+      <div><span>01</span><h3>Upload</h3><p>Select an animal image from your device.</p></div>
+      <div><span>02</span><h3>Analyze</h3><p>CNN layers learn patterns, shapes and textures.</p></div>
+      <div><span>03</span><h3>Identify</h3><p>Get the predicted animal and confidence score.</p></div>
+    </div></section>
+    <footer>BUILT WITH <b>PYTHON · TENSORFLOW · FLASK</b><span>ANIMAL IDENTIFICATION SYSTEM</span></footer>
+  </main>
+  <script>
+    const input = document.getElementById('animal_image');
+    input.addEventListener('change', () => {
+      document.getElementById('file-name').textContent =
+        input.files.length ? input.files[0].name : 'No image selected';
+    });
+  </script>
+</body>
+</html>

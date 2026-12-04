@@ -1,0 +1,1 @@
+Create one folder per animal class here (for example cat, dog, horse, elephant) and place training images inside each class folder.
